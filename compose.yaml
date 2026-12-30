@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      PDF_FOLDER: /app/data/pdfs
+      QDRANT_PATH: /app/data/pdfs/.qdrant
+      TESSERACT_CMD: /usr/bin/tesseract
+      HF_HOME: /app/.cache/huggingface
+    volumes:
+      - app_data:/app/data
+      - ./data/pdfs:/app/data/pdfs
+      - model_cache:/app/.cache/huggingface
+
+volumes:
+  app_data:
+  model_cache:
